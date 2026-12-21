@@ -1,7 +1,7 @@
 terraform {
   required_providers {
     convex = {
-      source  = "srs/convex"
+      source  = "ghandic/convex"
       version = "0.2.0"
     }
   }

@@ -8,7 +8,12 @@ Grouped as Added / Changed / Fixed / Removed, following
 [semantic versioning](https://semver.org/spec/v2.0.0.html), with the usual 0.x
 caveat that minor releases may still break.
 
-## 0.3.0 (2026-10-14)
+## 0.3.0 (2026-12-22)
+
+The first release published from the `ghandic/convex` fork, with upstream's
+unreleased changes. Change `source = "srs/convex"` to `source = "ghandic/convex"`,
+then move existing state across with
+`terraform state replace-provider registry.terraform.io/srs/convex registry.terraform.io/ghandic/convex`.
 
 ### Fixed
 

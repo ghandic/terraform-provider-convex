@@ -20,7 +20,7 @@ func main() {
 	flag.Parse()
 
 	err := providerserver.Serve(context.Background(), provider.New(version), providerserver.ServeOpts{
-		Address: "registry.terraform.io/srs/convex",
+		Address: "registry.terraform.io/ghandic/convex",
 		Debug:   debug,
 	})
 

@@ -3,6 +3,10 @@
 A Terraform provider for the [Convex](https://convex.dev) platform, built on
 [terraform-plugin-framework](https://github.com/hashicorp/terraform-plugin-framework).
 
+This is a fork of [srs/terraform-provider-convex](https://github.com/srs/terraform-provider-convex),
+published as `ghandic/convex` so its fixes reach the registry. It follows upstream: changes go
+there first where they can.
+
 It wraps both of Convex's management APIs — the
 [Management API](https://docs.convex.dev/management-api) for provisioning
 projects and deployments, and the
@@ -49,7 +53,7 @@ the deployment name.
 terraform {
   required_providers {
     convex = {
-      source  = "srs/convex"
+      source  = "ghandic/convex"
       version = "0.2.0"
     }
   }
@@ -188,18 +192,18 @@ because several schema components in the spec are themselves named
 
 ### Running against a local build
 
-The source address is `srs/convex`, which the registry maps to
-`github.com/srs/terraform-provider-convex`. Until a release is published it
+The source address is `ghandic/convex`, which the registry maps to
+`github.com/ghandic/terraform-provider-convex`. Until a release is published it
 resolves only to a local build, via one of two mechanisms.
 
 **Local plugin mirror.** `make install` copies the binary into Terraform's
 implied local mirror, under the deliberately unresolvable address
-**`local/srs/convex`**. Nothing else is needed — no CLI configuration, no flags
+**`local/ghandic/convex`**. Nothing else is needed — no CLI configuration, no flags
 — and `terraform init` resolves it offline and writes a real lock file, so the
 workflow matches a published provider.
 
-The `local/` host matters: a config pinning `local/srs/convex` can only ever
-load your build. Pinning the real `srs/convex` risks silently falling back to
+The `local/` host matters: a config pinning `local/ghandic/convex` can only ever
+load your build. Pinning the real `ghandic/convex` risks silently falling back to
 the published release from the registry, which is exactly the mistake you would
 not notice. The released binary keeps its real address; Terraform does not
 cross-check the two, so the same build serves both.
@@ -219,7 +223,7 @@ tight edit-and-plan loop, and what the smoke test uses.
 # ~/.terraformrc
 provider_installation {
   dev_overrides {
-    "srs/convex" = "/path/to/terraform-provider-convex"
+    "ghandic/convex" = "/path/to/terraform-provider-convex"
   }
   direct {}
 }
@@ -243,7 +247,7 @@ make plan       # rebuilds the provider, then plans
 ```
 
 It loads the provider through `dev_overrides` under the address
-`local/srs/convex`, from a `dev.tfrc` its Makefile generates. There is no plugin
+`local/ghandic/convex`, from a `dev.tfrc` its Makefile generates. There is no plugin
 mirror copy, no lock file and no `terraform init`, so a rebuild can never leave
 a stale checksum behind — which the mirror did on every provider change. Bare
 `terraform` commands work there too, as long as `TF_CLI_CONFIG_FILE` points at

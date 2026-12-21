@@ -30,7 +30,7 @@ trap 'rm -rf "$workdir"' EXIT
 cat >"$workdir/dev.tfrc" <<EOF
 provider_installation {
   dev_overrides {
-    "srs/convex" = "$repo_root"
+    "ghandic/convex" = "$repo_root"
   }
   direct {}
 }

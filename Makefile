@@ -8,11 +8,11 @@ VERSION ?= 0.2.0
 # The "implied local mirror" Terraform searches without any CLI configuration.
 #
 # Deliberately installed under the host "local" rather than
-# registry.terraform.io: "local/srs/convex" cannot resolve to the public
+# registry.terraform.io: "local/ghandic/convex" cannot resolve to the public
 # registry, so a config pointing at it can never silently fall back to the
-# published build. The released provider keeps its real address, srs/convex.
+# published build. The released provider keeps its real address, ghandic/convex.
 PLUGIN_HOST      := local
-PLUGIN_NAMESPACE := srs
+PLUGIN_NAMESPACE := ghandic
 PLUGIN_TYPE      := convex
 PLATFORM         := $(shell go env GOOS)_$(shell go env GOARCH)
 MIRROR_DIR       := $(HOME)/.terraform.d/plugins/$(PLUGIN_HOST)/$(PLUGIN_NAMESPACE)/$(PLUGIN_TYPE)/$(VERSION)/$(PLATFORM)
@@ -50,7 +50,7 @@ build:
 # with no CLI configuration at all -- no dev_overrides, no -plugin-dir.
 # Configs then pin it the ordinary way:
 #
-#     convex = { source = "local/srs/convex", version = "0.2.0" }
+#     convex = { source = "local/ghandic/convex", version = "0.2.0" }
 #
 # Unlike dev_overrides this behaves like a published provider: init works,
 # version constraints apply and a .terraform.lock.hcl is written. The tradeoff
