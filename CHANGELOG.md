@@ -8,6 +8,18 @@ Grouped as Added / Changed / Fixed / Removed, following
 [semantic versioning](https://semver.org/spec/v2.0.0.html), with the usual 0.x
 caveat that minor releases may still break.
 
+## 0.3.1 (2026-12-22)
+
+### Fixed
+
+- Importing a `convex_log_stream` failed on the read that follows it with
+  "Log stream sink changed outside Terraform", for every sink type: import
+  set only `deployment_url` and `id`, and the read matched the remote stream
+  only against a sink block already in state. The read now fills in the block
+  for the stream's own sink from what Convex returns; credentials stay empty,
+  as before. State that names one sink while the stream is another still
+  errors.
+
 ## 0.3.0 (2026-12-22)
 
 The first release published from the `ghandic/convex` fork, with upstream's

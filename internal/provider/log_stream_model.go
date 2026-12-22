@@ -86,6 +86,41 @@ func (m *logStreamModel) hasSink(name string) bool {
 	}
 }
 
+// hasAnySink reports whether any sink block is set.
+func (m *logStreamModel) hasAnySink() bool {
+	for _, name := range sinkAttributeNames {
+		if m.hasSink(name) {
+			return true
+		}
+	}
+
+	return false
+}
+
+// adoptSink sets an empty block for the remote stream's sink, for apply to
+// fill in. Every attribute starts null, with its element type where it has
+// one, so the block can be written to state even where apply leaves a field
+// alone (credentials).
+func (m *logStreamModel) adoptSink(stream *deployapi.LogStream) {
+	nullList := types.ListNull(types.StringType)
+	nullMap := types.MapNull(types.StringType)
+
+	switch {
+	case stream.Datadog != nil:
+		m.Datadog = &datadogSinkModel{Tags: nullList, Topics: nullList}
+	case stream.Webhook != nil:
+		m.Webhook = &webhookSinkModel{Topics: nullList}
+	case stream.Axiom != nil:
+		m.Axiom = &axiomSinkModel{Attributes: nullMap, Topics: nullList}
+	case stream.Sentry != nil:
+		m.Sentry = &sentrySinkModel{Tags: nullMap}
+	case stream.PostHogLogs != nil:
+		m.PostHogLogs = &posthogLogsModel{Topics: nullList}
+	case stream.PostHogErrorTracking != nil:
+		m.PostHogErrorTracking = &posthogErrorModel{}
+	}
+}
+
 // sinkType returns the API discriminator for whichever sink is configured.
 func (m *logStreamModel) sinkType() (deployapi.LogStreamType, error) {
 	for _, name := range sinkAttributeNames {
@@ -173,6 +208,13 @@ func (m *logStreamModel) apply(ctx context.Context, stream *deployapi.LogStream)
 		m.StatusReason = types.StringValue(stream.Status.Reason)
 	} else {
 		m.StatusReason = types.StringNull()
+	}
+
+	// An imported stream has no sink block in state yet, so adopt whichever
+	// one the remote stream is. Credentials stay null: Convex never returns
+	// them. A block that is set but names another sink still errors below.
+	if !m.hasAnySink() {
+		m.adoptSink(stream)
 	}
 
 	switch {
